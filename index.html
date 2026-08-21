@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriBite — Real Dry Fruits, Honestly Weighed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --walnut:#2b2118;
+    --walnut-deep:#1c150e;
+    --cream:#f2ead9;
+    --shell:#c9b790;
+    --gold:#c98a2c;
+    --gold-bright:#e0a63f;
+    --olive:#4a5738;
+    --line: rgba(242,234,217,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--walnut);
+    color:var(--cream);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+
+  /* texture: subtle speckle like nut skins, pure CSS */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0.05;
+    background-image:
+      radial-gradient(circle at 20% 30%, #fff 0.5px, transparent 0.5px),
+      radial-gradient(circle at 70% 65%, #fff 0.5px, transparent 0.5px),
+      radial-gradient(circle at 40% 80%, #fff 0.5px, transparent 0.5px);
+    background-size: 3px 3px, 5px 5px, 4px 4px;
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(28,21,14,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;max-width:1160px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;font-weight:700;font-size:22px;
+    letter-spacing:-0.02em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo-mark{
+    width:10px;height:10px;border-radius:50% 50% 50% 0;
+    background:var(--gold-bright);
+    transform:rotate(45deg);
+  }
+  .nav-links{display:flex;gap:36px;font-size:14px;}
+  .nav-links a{opacity:0.75;transition:opacity 0.2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--gold-bright);color:var(--walnut-deep);
+    padding:10px 20px;border-radius:2px;font-weight:600;font-size:14px;
+    transition:transform 0.15s ease;
+  }
+  .nav-cta:hover{transform:translateY(-1px);}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:120px 32px 100px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1160px;margin:0 auto;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--gold-bright);margin-bottom:24px;
+  }
+  .eyebrow::before{content:'';width:16px;height:1px;background:var(--gold-bright);}
+  .hero h1{
+    font-size:clamp(40px, 5.5vw, 68px);
+    line-height:1.02;
+    margin-bottom:24px;
+  }
+  .hero h1 em{
+    font-style:italic;color:var(--gold-bright);
+  }
+  .hero p.lead{
+    font-size:18px;line-height:1.6;color:var(--shell);
+    max-width:440px;margin-bottom:36px;
+  }
+  .hero-ctas{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold-bright);color:var(--walnut-deep);
+    padding:15px 28px;border-radius:2px;font-weight:600;font-size:15px;
+    display:inline-block;transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,166,63,0.25);}
+  .btn-ghost{
+    font-size:15px;font-weight:500;
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+    opacity:0.85;
+  }
+
+  /* the "weight ticket" signature element */
+  .ticket{
+    position:relative;
+    background:var(--cream);
+    color:var(--walnut-deep);
+    padding:36px 30px;
+    border-radius:2px;
+    transform:rotate(2.5deg);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    font-family:'Space Grotesk', sans-serif;
+  }
+  .ticket::before, .ticket::after{
+    content:'';position:absolute;width:22px;height:22px;
+    background:var(--walnut);border-radius:50%;
+    top:50%;transform:translateY(-50%);
+  }
+  .ticket::before{left:-11px;}
+  .ticket::after{right:-11px;}
+  .ticket-row{
+    display:flex;justify-content:space-between;
+    padding:10px 0;border-bottom:1px dashed rgba(43,33,24,0.25);
+    font-size:14px;
+  }
+  .ticket-row:last-child{border-bottom:none;}
+  .ticket-row span:first-child{opacity:0.6;}
+  .ticket-row span:last-child{font-weight:600;}
+  .ticket-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:14px;padding-bottom:14px;
+    border-bottom:1px solid rgba(43,33,24,0.15);
+  }
+  .ticket-head .lot{font-size:12px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.55;}
+  .ticket-head .stamp{
+    font-family:'Fraunces', serif;font-style:italic;font-weight:600;
+    color:var(--olive);font-size:14px;border:1.5px solid var(--olive);
+    padding:2px 10px;border-radius:20px;transform:rotate(-4deg);
+  }
+
+  /* PRODUCTS */
+  .section{padding:96px 32px;border-bottom:1px solid var(--line);}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:56px;flex-wrap:wrap;gap:20px;
+  }
+  .section-head h2{font-size:clamp(28px,3.5vw,42px);}
+  .section-head p{color:var(--shell);max-width:340px;font-size:15px;line-height:1.6;}
+
+  .product-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .product{
+    background:var(--walnut);padding:32px 24px;
+    transition:background 0.25s ease;
+  }
+  .product:hover{background:var(--walnut-deep);}
+  .product-icon{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--olive);margin-bottom:20px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+  }
+  .product h3{font-size:19px;margin-bottom:8px;font-weight:600;}
+  .product p{font-size:14px;color:var(--shell);line-height:1.55;margin-bottom:16px;}
+  .product .price{
+    font-family:'Fraunces', serif;font-style:italic;
+    color:var(--gold-bright);font-size:16px;
+  }
+
+  /* PROCESS — real sequence, so numbering is honest here */
+  .process{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
+  }
+  .step{border-top:1px solid var(--shell);padding-top:20px;}
+  .step .num{
+    font-family:'Fraunces', serif;font-style:italic;
+    font-size:15px;color:var(--gold-bright);display:block;margin-bottom:12px;
+  }
+  .step h3{font-size:20px;margin-bottom:10px;}
+  .step p{font-size:14.5px;color:var(--shell);line-height:1.6;}
+
+  /* QUALITY BAND */
+  .quality{
+    background:var(--walnut-deep);
+    padding:90px 32px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+  }
+  .quality h2{
+    font-size:clamp(30px,4vw,46px);
+    max-width:720px;margin:0 auto 20px;
+    line-height:1.15;
+  }
+  .quality h2 em{color:var(--gold-bright);font-style:italic;}
+  .quality p{color:var(--shell);max-width:520px;margin:0 auto;font-size:16px;line-height:1.65;}
+  .stat-row{
+    display:flex;justify-content:center;gap:64px;margin-top:56px;flex-wrap:wrap;
+  }
+  .stat .n{font-family:'Fraunces', serif;font-size:38px;color:var(--gold-bright);}
+  .stat .l{font-size:13px;color:var(--shell);text-transform:uppercase;letter-spacing:0.06em;margin-top:6px;}
+
+  /* CONTACT / FOOTER */
+  footer{padding:80px 32px 40px;}
+  .foot-grid{
+    display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;
+    padding-bottom:56px;border-bottom:1px solid var(--line);
+  }
+  .foot-grid h3{font-size:15px;margin-bottom:18px;color:var(--gold-bright);}
+  .foot-grid p, .foot-grid a{font-size:14.5px;color:var(--shell);line-height:2;display:block;}
+  .foot-bottom{
+    display:flex;justify-content:space-between;padding-top:28px;
+    font-size:13px;color:var(--shell);opacity:0.6;flex-wrap:wrap;gap:12px;
+  }
+
+  @media (max-width: 880px){
+    .hero-inner{grid-template-columns:1fr;}
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .process{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="logo-mark"></span>NutriBite</div>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#process">Sourcing</a>
+      <a href="#quality">Quality</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Order Now</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Almonds · Cashews · Pistachios · Walnuts</div>
+      <h1>Dry fruits, <em>weighed honest,</em><br>sold fresh.</h1>
+      <p class="lead">No fillers, no old stock relabeled. NutriBite sources directly from growers and hand-sorts every batch before it reaches your kitchen.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn-primary">See the range</a>
+        <a href="#process" class="btn-ghost">How we source →</a>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-head">
+        <span class="lot">Lot №0417 · Almond</span>
+        <span class="stamp">Grade A</span>
+      </div>
+      <div class="ticket-row"><span>Origin</span><span>Kashmir Valley</span></div>
+      <div class="ticket-row"><span>Harvest</span><span>Current Season</span></div>
+      <div class="ticket-row"><span>Net Weight</span><span>500g</span></div>
+      <div class="ticket-row"><span>Moisture</span><span>&lt; 5%</span></div>
+      <div class="ticket-row"><span>Sorted</span><span>By hand</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The daily lineup</h2>
+      <p>Six staples, restocked weekly. Every bag is weighed in front of you at pickup, or sealed and dated for delivery.</p>
+    </div>
+    <div class="product-grid">
+      <div class="product">
+        <div class="product-icon">🌰</div>
+        <h3>Almonds</h3>
+        <p>Mamra and Californian, sorted for size. Crisp bite, no bitterness.</p>
+        <div class="price">from ₹640/kg</div>
+      </div>
+      <div class="product">
+        <div class="product-icon">🥜</div>
+        <h3>Cashews</h3>
+        <p>Whole W240 grade, lightly roasted or raw on request.</p>
+        <div class="price">from ₹720/kg</div>
+      </div>
+      <div class="product">
+        <div class="product-icon">🌿</div>
+        <h3>Pistachios</h3>
+        <p>Iranian jumbo, naturally split, salted or plain.</p>
+        <div class="price">from ₹980/kg</div>
+      </div>
+      <div class="product">
+        <div class="product-icon">🪵</div>
+        <h3>Walnuts</h3>
+        <p>Kashmiri kernels, halved by hand to keep them intact.</p>
+        <div class="price">from ₹860/kg</div>
+      </div>
+      <div class="product">
+        <div class="product-icon">🍇</div>
+        <h3>Raisins</h3>
+        <p>Sun-dried green and golden, no added sulphur.</p>
+        <div class="price">from ₹280/kg</div>
+      </div>
+      <div class="product">
+        <div class="product-icon">🌾</div>
+        <h3>Mixed Trail</h3>
+        <p>Our own house blend — ask for a custom ratio.</p>
+        <div class="price">from ₹590/kg</div>
+      </div>
+      <div class="product">
+        <div class="product-icon">🥥</div>
+        <h3>Dried Figs</h3>
+        <p>Soft Afghan anjeer, no added sugar or syrup.</p>
+        <div class="price">from ₹950/kg</div>
+      </div>
+      <div class="product">
+        <div class="product-icon">🌻</div>
+        <h3>Seeds Mix</h3>
+        <p>Pumpkin, sunflower, and melon seeds, roasted fresh.</p>
+        <div class="price">from ₹340/kg</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How a bag gets to you</h2>
+      <p>Three steps, same as they've always been — we just didn't skip any of them.</p>
+    </div>
+    <div class="process">
+      <div class="step">
+        <span class="num">One</span>
+        <h3>Sourced at harvest</h3>
+        <p>We buy each variety in its own season, direct from growers we've worked with for years — not from a wholesaler's leftover stock.</p>
+      </div>
+      <div class="step">
+        <span class="num">Two</span>
+        <h3>Sorted by hand</h3>
+        <p>Every batch is checked for size, moisture, and damage before it's cleared for sale. Broken or discoloured pieces are pulled out.</p>
+      </div>
+      <div class="step">
+        <span class="num">Three</span>
+        <h3>Packed to order</h3>
+        <p>Bags are weighed and sealed the same day they ship, dated so you always know how fresh what you're eating is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quality" id="quality">
+  <div class="wrap">
+    <h2>We'd rather sell <em>less</em> than sell you last year's stock.</h2>
+    <p>Every product on this page is tested for moisture and inspected by hand before it's listed. If a batch doesn't meet grade, it doesn't go out — simple as that.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="n">100%</div><div class="l">Hand-sorted</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Added preservatives</div></div>
+      <div class="stat"><div class="n">7-day</div><div class="l">Freshness window</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>NutriBite</h3>
+        <p style="max-width:280px;">Real dry fruits, honestly weighed. Order for pickup or local delivery.</p>
+      </div>
+      <div>
+        <h3>Get in touch</h3>
+        <a href="tel:+910000000000">+91 00000 00000</a>
+        <a href="mailto:hello@nutribite.example">hello@nutribite.example</a>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>Open Mon–Sat, 9am–8pm<br>Address here</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 NutriBite</span>
+      <span>Made fresh, not mass-produced.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
